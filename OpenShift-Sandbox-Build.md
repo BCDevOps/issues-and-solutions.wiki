@@ -4,10 +4,7 @@
 
 ### Monday, February 1, 2016 2:54 PM
 
-Hiccups:
-
-Monitor dies :) Solution: pull the plug
-
+**Issues:**
 Servers 004, 005 cannot reach internet Solution: HPAS working on issue
 
 Storage distribution: 
@@ -78,7 +75,7 @@ BCA-API
 
 ### Wednesday, February 3, 2016 11:35 AM
 
-Issues:
+**Issues:**
 Needed to escalate opening of port 8443 issue was resolved and now able to access OS console.
 https://ociopf-d-003.dmz:8443
 
@@ -101,5 +98,31 @@ Setting up SSL cert on Master (003) for console.pathfinder.gov.bc.ca
 Not finished: Moved this to Day4
 
 
-Take aways:
+**Take aways:**
 We can build default constraints for when a new project is started it can apply pre-set limits.
+
+## D4 Open Shift Workshop Notes
+
+### Thursday, February 4, 2016 9:06 AM
+
+Setting up SSL cert on Master (003) for console.pathfinder.gov.bc.ca
+
+Re-try setting up a node on server -006
+
+Working with persistent storage volume
+
+**Issues:**
+Ran into some friction between private and public ip addresses
+
+## D5 Open Shift Workshop Notes
+
+### Friday, February 5, 2016 11:17 AM
+
+Focused in on setting up project templates with pod and container constraints
+Fixed ssl cert chain
+Set up metrics
+Requested more storage for ociopf-d-001 for ajax mine
+Deployed app with ssl
+
+**Issues:**
+Metrics deployer was having trouble with the wildcard dns ssl cert.
