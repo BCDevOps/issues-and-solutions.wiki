@@ -71,3 +71,5 @@ We completed deployment of 3 test applications:
 Welcome.pathfinder.gov.bc.ca
 Time.pathfinder.gov.bc.ca
 BCA-API
+
+![whiteboard-tie](https://github.com/BCDevOps/issues-and-solutions/blob/master/whiteboard-tue.png)
