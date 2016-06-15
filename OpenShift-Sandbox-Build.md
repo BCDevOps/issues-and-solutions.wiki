@@ -66,10 +66,40 @@ Also we will configure another server that will be configured with the HPAS mana
 Call it:
 OCIOPF-D-008
 
+![whiteboard-tie](https://github.com/BCDevOps/issues-and-solutions/blob/master/whiteboard-tue.png)
 
 We completed deployment of 3 test applications:
 Welcome.pathfinder.gov.bc.ca
 Time.pathfinder.gov.bc.ca
 BCA-API
 
-![whiteboard-tie](https://github.com/BCDevOps/issues-and-solutions/blob/master/whiteboard-tue.png)
+
+## D3 Open Shift Workshop Notes
+
+### Wednesday, February 3, 2016 11:35 AM
+
+Issues:
+Needed to escalate opening of port 8443 issue was resolved and now able to access OS console.
+https://ociopf-d-003.dmz:8443
+
+DDOS attack filter shut down our deployment to nodes - needed to add node server IP to white-list. Security branch contact was Dale Land
+
+Started the day working on servers 004, 005, 006 node setup.
+
+For some reason server 006 cannot reach port 443 (others are fine)
+So we are setting up on 004 and 005 to have 2 nodes rather than 3
+
+Setting up console @ Console.pathfinder.gov.bc.ca
+
+Deployment to node successful
+
+Ephemeral set up of Jenkins completed 
+
+DNS service passing - mapped a different domain to the master, resolved to a  container running on one of our nodes
+
+Setting up SSL cert on Master (003) for console.pathfinder.gov.bc.ca
+Not finished: Moved this to Day4
+
+
+Take aways:
+We can build default constraints for when a new project is started it can apply pre-set limits.
