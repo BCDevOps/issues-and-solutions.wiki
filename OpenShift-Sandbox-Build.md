@@ -1,5 +1,3 @@
-# OpenShift Sandbox Build Feb 2016
-
 ## D1 Open Shift Workshop Notes
 
 ### Monday, February 1, 2016 2:54 PM
