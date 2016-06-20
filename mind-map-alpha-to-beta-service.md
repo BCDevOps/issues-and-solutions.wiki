@@ -1,0 +1,1 @@
+![mind map](https://github.com/BCDevOps/issues-and-solutions/blob/master/images/9933f8a5-e6ba-4a7d-8b20-ee40b350139d.png)
