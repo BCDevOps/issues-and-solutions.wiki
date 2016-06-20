@@ -61,7 +61,7 @@ Also we will configure another server that will be configured with the HPAS mana
 Call it:
 OCIOPF-D-008
 
-![whiteboard-tie](https://github.com/BCDevOps/issues-and-solutions/blob/master/whiteboard-tue.png)
+![whiteboard-tue](https://github.com/BCDevOps/issues-and-solutions/blob/master/images/whiteboard-tue.png)
 
 We completed deployment of 3 test applications:
 Welcome.pathfinder.gov.bc.ca
