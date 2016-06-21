@@ -6,16 +6,22 @@ The embedded diagram represents our planned deployment layout.  The overall arch
 
 ## Host Details
 
-Hosts (placeholder names only): 
+Host Inventory 
 
-- os-master-01.pathfinder.bcgov
-- os-master-02.pathfinder.bcgov
-- os-master-03.pathfinder.bcgov
-- os-infra-01.pathfinder.bcgov
-- os-infra-02.pathfinder.bcgov
-- os-node-01.pathfinder.bcgov
-- os-node-01.pathfinder.bcgov
-- os-node-01.pathfinder.bcgov
-- storage-01.pathfinder.bcgov
-- os-master-lb-01.pathfinder.bcgov
+| Internal Hostname | IP Address | Role                 | vCPUs | RAM  |
+|-------------------|------------|----------------------|-------|------|
+| ociopf-e-001.dmz  |            | Master #1            | 2     | 16GB |
+| ociopf-e002.dmz   |            | Master #2            | 2     | 16GB |
+| ociopf-e003.dmz   |            | Master #3            | 2     | 16GB |
+| ociopf-e004.dmz   |            | Master Load Balancer | 2     | 16GB |
+| ociopf-e005.dmz   |            | Infrastructure Node  | 2     | 16GB |
+| ociopf-e006.dmz   |            | Infrastructure Node  | 2     | 16GB |
+| ociopf-e007.dmz   |            | Node #1              | 2     | 64GB |
+| ociopf-e008.dmz   |            | Node #2              | 2     | 64GB |
+| ociopf-e009.dmz   |            | Node #3              | 2     | 64GB |
+| ociopf-e010.dmz   |            | Node #4              | 2     | 64GB |
+| ociopf-e011.dmz   |            | Node #5              | 2     | 64GB |
+| ociopf-e012.dmz   |            | Node #6              | 2     | 64GB |
+| ociopf-e013.dmz   |            | NFS Server           | 2     | 16GB |
+
 
