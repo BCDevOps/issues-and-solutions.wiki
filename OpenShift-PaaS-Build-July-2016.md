@@ -84,4 +84,6 @@ Host Inventory
 | ociopf-e012.dmz  | /var/log                   | 100  | 3    | System logs                               |
 | ociopf-e013.dmz  | various                    | 1000 | 2    | Application / database persistent storage |
 
+## Network Details
 
+TODO
