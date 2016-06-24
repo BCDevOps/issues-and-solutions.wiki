@@ -1,12 +1,6 @@
 ## Infrastructure Layout
 
-The embedded diagram represents our planned deployment layout.  The overall architecture is "OpenShift on top of a VMWare cluster on top of dedicated physical hardware".
-
-![Layout](https://www.lucidchart.com/publicSegments/view/f58f68fb-7bec-43c4-bf4a-05f7498354b1/image.png)
-
-### Notes
-
-Notes:
+The notes and diagram below represents our planned deployment layout/architecture.
 
 * The diagram is deliberately abstract, but is mainly intended to provide a reference point for discussion of the overall architectural topology/layout.  It does, however, represent our current intention, and is our likely target, in the absence of informed advice to the contrary.
 * Many of the items in the diagram and elsewhere in this page are “proposed”/draft and open to discussion/advice.
@@ -17,7 +11,10 @@ Notes:
 * Initial sizing (vCPUs + RAM) of VMs will meet or exceed minimum requirements as specified by Red Hat
 * Storage is backed by SAN storage array
 
-Questions:
+![Layout](https://www.lucidchart.com/publicSegments/view/f58f68fb-7bec-43c4-bf4a-05f7498354b1/image.png)
+
+### Questions
+
 * Is the described architecture appropriate to achieve the objective of a reasonably performant, resilient and highly available environment in which application users and developers could expect to see no service interruptions as a result of normal operational procedures such as host patching, backups, host scaling/resizing or moderate levels of system/infrastructure failure?
 * Is this environment radically over- or under-provisioned in any way?
 * What are the implications/tradeoffs of the multi-tenant SDN plugin vs. standard?
