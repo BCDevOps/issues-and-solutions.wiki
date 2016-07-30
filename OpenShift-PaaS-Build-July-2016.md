@@ -84,6 +84,78 @@ Host Inventory
 | ociopf-e012.dmz  | /var/log                   | 100  | 3    | System logs                               |
 | ociopf-e013.dmz  | various                    | 1000 | 2    | Application / database persistent storage |
 
+Updated Storage Details (July 29)
+
+| ociopf-d-101.dmz | |       |
+|------------------|---------|
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_etcd     | 50.00g  |
+| var_log          | 100.00g |
+| ociopf-d-131.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_origin   | 100.00g |
+| registry         | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-110.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-133.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_origin   | 100.00g |
+| registry         | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-102.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_etcd     | 50.00g  |
+| var_log          | 100.00g |
+| ociopf-d-111.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-132.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_origin   | 100.00g |
+| registry         | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-135.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_origin   | 100.00g |
+| registry         | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-100.dmz | |       |
+| docker-pool      | 119.88g |
+| var_lib_docker   | 300.00g |
+| var_lib_etcd     | 50.00g  |
+| var_log          | 100.00g |
+| ociopf-d-130.dmz | |       |
+| docker-pool      | 119.88g |
+| var_lib_docker   | 300.00g |
+| var_lib_origin   | 100.00g |
+| registry         | 300.00g |
+| var_log          | 100.00g |
+| ociopf-d-134.dmz | |       |
+| docker-pool      | 119.88g |
+| docker-poolmeta  | 44.00m  |
+| var_lib_docker   | 300.00g |
+| var_lib_origin   | 100.00g |
+| registry         | 300.00g |
+| var_log          | 100.00g |
+
 ## Network Details
 
 TODO
