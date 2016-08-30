@@ -24,4 +24,11 @@ docker tag node:onbuild docker-registry.pathfinder.gov.bc.ca/pushtest/node:onbui
 docker login docker-registry.pathfinder.gov.bc.ca -u <username> -p <token>
 `
 
+1. Push your image
+
+`
+docker push docker-registry.pathfinder.gov.bc.ca/pushtest/node:onbuild
+`
+
+
 You should now see the a new ImageStreamTag show up under "Image Streams" in the project view of the web console and you should be able to perform docker builds that rely on the image you just pushed as a base image.
