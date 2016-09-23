@@ -4,7 +4,7 @@ There is a known issue with OpenShift version 3.2 that cause some base images fr
 
 Example below is showing how the "node:onbuild" image could be pushed to the internal OpenShift registry, and be made available as an ImageStreamTag in the "pushtest" project.  Replace the image names/tags and project names as appropriate.  You will need to have docker install on the host you will be pushing 'from'.
 
-1. Retrieve your OpenShit login token from https://console.pathfinder.gov.bc.ca:8443/console/command-line ; you'll use this in the steps below.
+1. Retrieve your OpenShift login token from https://console.pathfinder.gov.bc.ca:8443/console/command-line ; you'll use this in the steps below.
 
 1. Pull the image to your local workstation.
 
