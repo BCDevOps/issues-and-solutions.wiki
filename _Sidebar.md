@@ -3,3 +3,4 @@
 * [[OpenShift PaaS Build July 2016|OpenShift PaaS Build July 2016]] 
    * [Q & A](https://github.com/BCDevOps/issues-and-solutions/wiki/Pass-Build-Q&A)
    * [Mind Map] (https://github.com/BCDevOps/issues-and-solutions/wiki/mind-map-alpha-to-beta-service)
+* [Tips and Tricks] 
