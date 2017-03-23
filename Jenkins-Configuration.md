@@ -6,7 +6,7 @@ Our recommended approach for product teams working on the OpenShift DevOps platf
 
 In cases where an initial BuildConfiguration exists (e.g. starting point is an Instant App), at the time of our provisioning process, we may instantiate a Jenkins instance with a simple Jenkins job to promote an image into "dev", "test" and "prod" environments.
 
-While a standard Jenkins instance can be provisioned using the "Add to Project" button in the web console, or `oc new-app...`, to use the OpenShift Pipeline feature, a slightly different process (with a few variants) is followed.  The sections below describe the processes.
+Alternatively, a standard Jenkins instance can also be provisioned (e.g. by a development team member) using the "Add to Project" button in the web console, or `oc new-app...`.  to use the OpenShift Pipeline feature, a slightly different process (with a few variants) is followed.  The sections below describe the processes.
 
 # Pipeline BuildConfig Creation
 
