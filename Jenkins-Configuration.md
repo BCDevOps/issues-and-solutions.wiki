@@ -10,9 +10,22 @@ Alternatively, a standard Jenkins instance can also be provisioned (e.g. by a de
 
 # Pipeline BuildConfig Creation
 
-OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that integrates OpenShift deeply with Jenkins, providing triggering and tracking of pipeline execution from within the OpenShift web console.  There is also a capability to dynamically provision a Jenkins instance within a project at the time a BuildConfig with a JenkinsPipeline strategy is created.  This automatic Jenkins provisioning be triggered if *no* service with the exact name of `jenkins-pipeline-svc` exists within the project.
+OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that integrates OpenShift deeply with Jenkins, providing triggering and tracking of pipeline execution from within the OpenShift web console.
+
+Provided that a suitable Jenkins instance exists within a project, creating a JenkinsPipeline BuildConfig will cause a pipeline to be added to the OpenShift UI , as well adding a pipeline to Jenkins.  The state of the pipeline will be synchronized between Jenkins and OpenShift.  This is achieved through direct support in OpenShift and the "OpenShift Sync" plugin on the Jenkins side.
+
+
+#Provisioning Jenkins
+
+Af referenced above, in order for the pipeline feature to function, a suitalbe 
+
+There is a capability to dynamically provision a Jenkins instance within a project at the time a BuildConfig with a JenkinsPipeline strategy is created.  This automatic Jenkins provisioning be triggered if *no* service with the exact name of `jenkins-pipeline-svc` exists within the project. 
+
+
 
 # Jenkinsfile
+
+A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will autimatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
 
 # Custom Jenkins Image Creation
 
