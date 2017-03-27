@@ -8,16 +8,42 @@ In cases where an initial BuildConfiguration exists (e.g. starting point is an I
 
 Alternatively, a standard Jenkins instance can also be provisioned (e.g. by a development team member) using the "Add to Project" button in the web console, or `oc new-app...`.  to use the OpenShift Pipeline feature, a slightly different process (with a few variants) is followed.  The sections below describe the processes.
 
+# Jenkinsfile
+
+A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will automatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
+
+You can use the following as a starter Jenkinsfile.  It should be placed in the root of your GitHub repository.  IT can be adapted for a project's specific needs once the "moving parts" are all in place.
+
+```
+node('master') {
+  stage('build') {
+         echo "Building..."
+
+         openshiftBuild apiURL: '', authToken: '', bldCfg: 'assets', buildName: '', checkForTriggeredDeployments: 'false', commitID: '', namespace: '', showBuildLogs: 'true', verbose: 'false', waitTime: '', waitUnit: 'sec'
+  }
+  stage('validate') {
+      echo "Testing..."
+  }
+}
+stage('approve') {
+    input "Deploy to prod?"
+}
+node('master') {
+    stage('deploy') {
+        echo "Deploying..."
+    }
+}
+```
+
 # Pipeline BuildConfig Creation
 
 OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that integrates OpenShift deeply with Jenkins, providing triggering and tracking of pipeline execution from within the OpenShift web console.
 
 Provided that a suitable Jenkins instance exists within a project, creating a JenkinsPipeline BuildConfig will cause a pipeline to be added to the OpenShift UI , as well adding a pipeline to Jenkins.  The state of the pipeline will be synchronized between Jenkins and OpenShift.  This is achieved through direct support in OpenShift and the "OpenShift Sync" plugin on the Jenkins side.
 
+To create a BuildConfiguration with a JenkinsPipeline build strategy, pointing to a 
 
-# Jenkinsfile
 
-A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will automatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
 
 #Provisioning Jenkins
 
