@@ -15,17 +15,36 @@ OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that int
 Provided that a suitable Jenkins instance exists within a project, creating a JenkinsPipeline BuildConfig will cause a pipeline to be added to the OpenShift UI , as well adding a pipeline to Jenkins.  The state of the pipeline will be synchronized between Jenkins and OpenShift.  This is achieved through direct support in OpenShift and the "OpenShift Sync" plugin on the Jenkins side.
 
 
-#Provisioning Jenkins
-
-Af referenced above, in order for the pipeline feature to function, a suitalbe 
-
-There is a capability to dynamically provision a Jenkins instance within a project at the time a BuildConfig with a JenkinsPipeline strategy is created.  This automatic Jenkins provisioning be triggered if *no* service with the exact name of `jenkins-pipeline-svc` exists within the project. 
-
-
-
 # Jenkinsfile
 
-A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will autimatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
+A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will automatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
+
+#Provisioning Jenkins
+
+Af referenced above, in order for the pipeline feature to function, a suitable 
+
+There is a capability to dynamically provision a Jenkins instance within a project at the time a BuildConfig with a JenkinsPipeline strategy is created.  This automatic Jenkins provisioning be triggered if *no* service with the exact name of `jenkins-pipeline-svc` exists within the project. The instance that will be auto-provisioned will be derived based on a set of platform-wide defaults.  This may or may not be suitable for a given project, as the Jenkins instance will have only a minimal set of plugins.  
+
+For cases where a project requires a Jenkins instance configured in a manner other than the default instance, or requires specific plugins, please refer to the section below on creating a custom Jenkins image.
 
 # Custom Jenkins Image Creation
+
+Creating a custom Jenkins image can be useful where the default image does not contain plugins required for your project, or you'd like to pre-populate the instance with configuration values rather than configured manually post-instantiation.
+
+There is a repo located [here](https://github.com/BCDevOps/pathfinder-jenkins) that can be used as a starting point for creating a custom image.  
+
+The specific steps to follow to instantiate a custom pipeline-compatible Jenkins instance and service within your project are as found below.
+
+Note: The commands below would typically be executed against your '-tools' project.
+
+1. Create a BuildConfiguration for your custom Jenkins image using the command below:
+
+`oc process -f https://raw.githubusercontent.com/BCDevOps/pathfinder-jenkins/master/openshift/custom-jenkins-build.yaml | oc create -f -`
+
+2. Create a DeploymentConfig to deploy the custom image created above.
+
+`oc process jenkins-pipeline -n openshift -v JENKINS_SERVICE_NAME=jenkins-pipeline-svc -v JNLP_SERVICE_NAME=jenkins-jnlp -v NAMESPACE=<your-tools-namepsace> -v JENKINS_IMAGE_STREAM_TAG=custom-jenkins:latest | oc create -f -`
+
+
+
 
