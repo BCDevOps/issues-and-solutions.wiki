@@ -12,14 +12,12 @@ Alternatively, a standard Jenkins instance can also be provisioned (e.g. by a de
 
 A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will automatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
 
-You can use the following as a starter Jenkinsfile.  It should be placed in the root of your GitHub repository.  IT can be adapted for a project's specific needs once the "moving parts" are all in place.
+You can use the following as a starter Jenkinsfile.  It should be placed in the root of your GitHub repository and named `Jenkinsfile`.  It can be adapted for a project's specific needs once the other required elements for pipeline support are all in place.
 
 ```
 node('master') {
   stage('build') {
-         echo "Building..."
-
-         openshiftBuild apiURL: '', authToken: '', bldCfg: 'assets', buildName: '', checkForTriggeredDeployments: 'false', commitID: '', namespace: '', showBuildLogs: 'true', verbose: 'false', waitTime: '', waitUnit: 'sec'
+         echo "Building..."        
   }
   stage('validate') {
       echo "Testing..."
@@ -41,9 +39,9 @@ OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that int
 
 Provided that a suitable Jenkins instance exists within a project, creating a JenkinsPipeline BuildConfig will cause a pipeline to be added to the OpenShift UI , as well adding a pipeline to Jenkins.  The state of the pipeline will be synchronized between Jenkins and OpenShift.  This is achieved through direct support in OpenShift and the "OpenShift Sync" plugin on the Jenkins side.
 
-To create a BuildConfiguration with a JenkinsPipeline build strategy, pointing to a 
+Follow the steps below to create a BuildConfiguration with a JenkinsPipeline build strategy, pointing to the Jenkinsfile you created above.
 
-
+1. 
 
 #Provisioning Jenkins
 
