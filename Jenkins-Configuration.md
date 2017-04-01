@@ -41,9 +41,13 @@ Provided that a suitable Jenkins instance exists within a project, creating a Je
 
 Follow the steps below to create a BuildConfiguration with a JenkinsPipeline build strategy, pointing to the Jenkinsfile you created above.
 
-1. 
+1. Run the following:
 
-#Provisioning Jenkins
+```
+oc process -f https://raw.githubusercontent.com/BCDevOps/openshift-tools/master/provisioning/resources/pipeline-build.json -v NAME=<desired pipeline name> -v SOURCE_REPOSITORY_URL=<github repo containing Jenkinsfile> | oc create -n <your tools project> -f -
+```
+
+# Provisioning Jenkins
 
 Af referenced above, in order for the pipeline feature to function, a suitable 
 
