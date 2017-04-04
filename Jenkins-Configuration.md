@@ -49,7 +49,7 @@ oc process -f https://raw.githubusercontent.com/BCDevOps/openshift-tools/master/
 
 # Provisioning Jenkins
 
-Af referenced above, in order for the pipeline feature to function, a suitable 
+Af referenced above, in order for the pipeline feature to function, a suitable Jenkins instance must exist in the project where JenkinsPipeline-startegy BuildConfigs are created.
 
 There is a capability to dynamically provision a Jenkins instance within a project at the time a BuildConfig with a JenkinsPipeline strategy is created.  This automatic Jenkins provisioning be triggered if *no* service with the exact name of `jenkins-pipeline-svc` exists within the project. The instance that will be auto-provisioned will be derived based on a set of platform-wide defaults.  This may or may not be suitable for a given project, as the Jenkins instance will have only a minimal set of plugins.  
 
