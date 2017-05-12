@@ -4,32 +4,32 @@ Jenkins is one of the most common continuous integration/delivery tools used in 
 
 Our recommended approach for product teams working on the OpenShift DevOps platform is to run a Jenkins instance in their "tools" project.  Generally, this project will have been provisioned at project inception, along with one or more of "dev", "test", and "prod".
 
-In cases where an initial BuildConfiguration exists (e.g. starting point is an Instant App), at the time of our provisioning process, we may instantiate a Jenkins instance with a simple Jenkins job to promote an image into "dev", "test" and "prod" environments.
+The section immediately below describes the process to use the OpenShift Pipeline feature (now recommended). Subsequent sections describe more details on provisioning and (advanced) custom Jenkins image creation.
 
-Alternatively, a standard Jenkins instance can also be provisioned (e.g. by a development team member) using the "Add to Project" button in the web console, or `oc new-app...`.  to use the OpenShift Pipeline feature, a slightly different process (with a few variants) is followed.  The sections below describe the processes.
+# Pipeline and Jenkinsfile
 
-# Jenkinsfile
+The recommended approach for CI functionality for new projects is to leverage the Pipeline functionality.
 
-A JenkinsPipeline strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will automatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
+A JenkinsPipeline BuildConfig strategy includes a reference to a Jenkinsfile, either inline, or a pointer to a GitHub source. Our recommended practice is to use a Jenkinsfile stored in a GitHub repository alongside your application code.  Changes to this file will automatically be picked up with every execution of the pipeline defined in OpenShift/Jenkins.
 
 You can use the following as a starter Jenkinsfile.  It should be placed in the root of your GitHub repository and named `Jenkinsfile`.  It can be adapted for a project's specific needs once the other required elements for pipeline support are all in place.
 
 ```
-node('master') {
+node {
   stage('build') {
-         echo "Building..."        
+         echo "Building..."
+         openshiftBuild bldCfg: 'myapp', showBuildLogs: 'true'
+         openshiftTag destStream: 'myapp', verbose: 'true', destTag: '$BUILD_ID', srcStream: 'myapp', srcTag: 'latest'
+         openshiftTag destStream: 'myapp', verbose: 'true', destTag: 'dev', srcStream: 'myapp', srcTag: 'latest'
   }
-  stage('validate') {
-      echo "Testing..."
+  stage('deploy-test') {
+      input "Deploy to test?"
+      openshiftTag destStream: 'myapp', verbose: 'true', destTag: 'test', srcStream: 'myapp', srcTag: '$BUILD_ID'
   }
-}
-stage('approve') {
-    input "Deploy to prod?"
-}
-node('master') {
-    stage('deploy') {
-        echo "Deploying..."
-    }
+  stage('deploy-prod') {
+      input "Deploy to prod?"
+      openshiftTag destStream: 'myapp', verbose: 'true', destTag: 'prod', srcStream: 'myapp', srcTag: '$BUILD_ID'
+  }
 }
 ```
 
@@ -37,25 +37,29 @@ node('master') {
 
 OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that integrates OpenShift deeply with Jenkins, providing triggering and tracking of pipeline execution from within the OpenShift web console.
 
-Provided that a suitable Jenkins instance exists within a project, creating a JenkinsPipeline BuildConfig will cause a pipeline to be added to the OpenShift UI , as well adding a pipeline to Jenkins.  The state of the pipeline will be synchronized between Jenkins and OpenShift.  This is achieved through direct support in OpenShift and the "OpenShift Sync" plugin on the Jenkins side.
+A specifically configured and named Jenkins instance is required within your project in order for the Jenkins<->OpenShift pipeline synchronization to work.  This instance can be provisioned explicitly (as explained in #ProvisioningJenkins, below), or it will be provisioned "lazily" upon creation of the first JenkinsPipeline BuildConfig within a project. The latter is the recommended approach.
+
+When a JenkinsPipeline BuildConfig is created, it will cause a pipeline resource to be added to the OpenShift UI, as well as adding a pipeline to Jenkins.  The state of the pipeline will be synchronized between Jenkins and OpenShift.  This is achieved through direct support in OpenShift and the "OpenShift Sync" plugin on the Jenkins side.
 
 Follow the steps below to create a BuildConfiguration with a JenkinsPipeline build strategy, pointing to the Jenkinsfile you created above.
 
 1. Run the following:
 
 ```
-oc process -f https://raw.githubusercontent.com/BCDevOps/openshift-tools/master/provisioning/resources/pipeline-build.json -v NAME=<desired pipeline name> -v SOURCE_REPOSITORY_URL=<github repo containing Jenkinsfile> | oc create -n <your tools project> -f -
+oc process -f https://raw.githubusercontent.com/BCDevOps/openshift-tools/master/provisioning/pipeline/resources/pipeline-build.json -v NAME=<desired pipeline name> -v SOURCE_REPOSITORY_URL=<github repo containing Jenkinsfile> | oc create -n <your tools project> -f -
 ```
 
 # Provisioning Jenkins
 
-Af referenced above, in order for the pipeline feature to function, a suitable Jenkins instance must exist in the project where JenkinsPipeline-startegy BuildConfigs are created.
+
+
+As referenced above, in order for the pipeline feature to function, a suitable Jenkins instance must exist in the project where JenkinsPipeline-startegy BuildConfigs are created.
 
 There is a capability to dynamically provision a Jenkins instance within a project at the time a BuildConfig with a JenkinsPipeline strategy is created.  This automatic Jenkins provisioning be triggered if *no* service with the exact name of `jenkins-pipeline-svc` exists within the project. The instance that will be auto-provisioned will be derived based on a set of platform-wide defaults.  This may or may not be suitable for a given project, as the Jenkins instance will have only a minimal set of plugins.  
 
-For cases where a project requires a Jenkins instance configured in a manner other than the default instance, or requires specific plugins, please refer to the section below on creating a custom Jenkins image.
+For cases where a project requires a Jenkins instance configured in a manner other than the default pipeline-supporting instance, the `Add to Project` UI or `oc new-app` may be used.  If you require an image with specific plugins pre-installed or other config, please refer to the section below on creating a custom Jenkins image. Note that most teams should not need to do this.
 
-# Custom Jenkins Image Creation
+# ****ADVANCED**** Custom Jenkins Image Creation 
 
 Creating a custom Jenkins image can be useful where the default image does not contain plugins required for your project, or you'd like to pre-populate the instance with configuration values rather than configured manually post-instantiation.
 
