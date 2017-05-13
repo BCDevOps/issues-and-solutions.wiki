@@ -33,6 +33,8 @@ node {
 }
 ```
 
+*Note* The above will need to be adapted to your specific project resources' names - specifially, you would need to change the value of `destStream` and `srcStream` to match your application's imagestream name, and the value of `bldCfg` to match the name of your application's BuildConfiguration.
+
 # Pipeline BuildConfig Creation
 
 OpenShift has a special BuildConfiguration strategy - JenkinsPipeline - that integrates OpenShift deeply with Jenkins, providing triggering and tracking of pipeline execution from within the OpenShift web console.
