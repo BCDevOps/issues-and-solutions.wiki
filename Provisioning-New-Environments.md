@@ -18,7 +18,7 @@ Following is a description of how to use the script.
 
 Windows users can use the `oc` CLI tools for Windows in combination with GIT Bash to run the scripts.
 
-* Download and install the latest verison of the [OpenShift Origins CLI](https://github.com/openshift/origin/releases).
+* Download and install the latest version of the [OpenShift Origins CLI](https://github.com/openshift/origin/releases).
 * Add the install location to your Windows Path.
 * Clone the [openshift-tools](https://github.com/BCDevOps/openshift-tools) repo
 * Open a GIT Bash instance to the `./provisioning/environment` folder.
@@ -26,7 +26,7 @@ Windows users can use the `oc` CLI tools for Windows in combination with GIT Bas
 
 ## Before using the script
 
-Before you use `create-env.sh` you will need to have project creation privilages on the OpenShift environemnt (https://console.pathfinder.gov.bc.ca:8443), and you will have had to login to the server using the `oc` CLI and the login string you can get from here; https://console.pathfinder.gov.bc.ca:8443/console/command-line.
+Before you use `create-env.sh` you will need to have project creation privileges on the OpenShift environment (https://console.pathfinder.gov.bc.ca:8443), and you will have had to login to the server using the `oc` CLI and the login string you can get from here; https://console.pathfinder.gov.bc.ca:8443/console/command-line.
 
 ## Using create-env.sh
 
