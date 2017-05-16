@@ -2,7 +2,7 @@
 
 The typical product environment consists of four OpenShift projects;
 * tools
-  * This OpenShift project is reserved for your Jenkins instance and any other build and deployment related tools you need to support product.
+  * This OpenShift project is reserved for your Jenkins instance and any other build and deployment related tools you need to support the product.
 * dev
   * This OpenShift project is reserved for your Development application deployments.
 * test
@@ -16,11 +16,17 @@ Following is a description of how to use the script.
 
 ## A note for windows users
 
-_A description of how to setup and use GIT Bash to run the scripts._
+Windows users can use the `oc` CLI tools for Windows in combination with GIT Bash to run the scripts.
+
+* Download and install the latest verison of the [OpenShift Origins CLI](https://github.com/openshift/origin/releases).
+* Add the install location to your Windows Path.
+* Clone the [openshift-tools](https://github.com/BCDevOps/openshift-tools) repo
+* Open a GIT Bash instance to the `./provisioning/environment` folder.
+* Run the `./create-env.sh` script.  Prefixing the script name with `./` is required.
 
 ## Before using the script
 
-_A note about logging into the OpenShift environment before running the script._
+Before you use `create-env.sh` you will need to have project creation privilages on the OpenShift environemnt (https://console.pathfinder.gov.bc.ca:8443), and you will have had to login to the server using the `oc` CLI and the login string you can get from here; https://console.pathfinder.gov.bc.ca:8443/console/command-line.
 
 ## Using create-env.sh
 
